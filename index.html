@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forgia Oggetti Magici D&D</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="app-layout">
+        <!-- Sidebar: Lista Oggetti -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <h2>Oggetti</h2>
+                <button class="btn-icon" id="newItemBtn" title="Nuovo oggetto">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 5v14M5 12h14"/>
+                    </svg>
+                </button>
+            </div>
+            <ul class="items-list" id="itemsList">
+                <!-- Items will be added here dynamically -->
+            </ul>
+            <div class="sidebar-footer">
+                <span class="items-count"><span id="itemsCount">0</span> oggetti</span>
+                <button class="btn btn-export-all" id="exportAllBtn" disabled>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                    </svg>
+                    Esporta PDF
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <button class="btn-icon mobile-menu" id="mobileMenuBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+                <h1 class="title">Forgia Oggetti Magici</h1>
+            </header>
+
+            <!-- Editor Panel -->
+            <section class="editor-panel" id="editorPanel">
+                <!-- Step indicator -->
+                <div class="step-indicator">
+                    <button class="step-dot active" data-step="1" title="Base"></button>
+                    <button class="step-dot" data-step="2" title="Dettagli"></button>
+                    <button class="step-dot" data-step="3" title="Immagine"></button>
+                </div>
+
+                <!-- Step 1: Base Info -->
+                <div class="wizard-step active" data-step="1">
+                    <div class="form-section">
+                        <div class="form-group">
+                            <label for="itemName">Nome</label>
+                            <input type="text" id="itemName" placeholder="Nome dell'oggetto" class="input-field">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="itemType">Tipo</label>
+                                <select id="itemType" class="input-field">
+                                    <option value="">Seleziona...</option>
+                                    <option value="Arma">Arma</option>
+                                    <option value="Armatura">Armatura</option>
+                                    <option value="Pozione">Pozione</option>
+                                    <option value="Anello">Anello</option>
+                                    <option value="Bacchetta">Bacchetta</option>
+                                    <option value="Bastone">Bastone</option>
+                                    <option value="Verga">Verga</option>
+                                    <option value="Pergamena">Pergamena</option>
+                                    <option value="Amuleto">Amuleto</option>
+                                    <option value="Cintura">Cintura</option>
+                                    <option value="Mantello">Mantello</option>
+                                    <option value="Stivali">Stivali</option>
+                                    <option value="Elmo">Elmo</option>
+                                    <option value="Guanti">Guanti</option>
+                                    <option value="Bracciali">Bracciali</option>
+                                    <option value="Scudo">Scudo</option>
+                                    <option value="Occhiali/Lenti">Occhiali/Lenti</option>
+                                    <option value="Borsa/Zaino">Borsa/Zaino</option>
+                                    <option value="Strumento">Strumento</option>
+                                    <option value="Oggetto Meraviglioso">Oggetto Meraviglioso</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="itemRarity">Rarità</label>
+                                <select id="itemRarity" class="input-field">
+                                    <option value="comune">Comune</option>
+                                    <option value="non-comune">Non Comune</option>
+                                    <option value="raro">Raro</option>
+                                    <option value="molto-raro">Molto Raro</option>
+                                    <option value="leggendario">Leggendario</option>
+                                    <option value="artefatto">Artefatto</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="requiresAttunement">
+                            <span class="checkbox-box"></span>
+                            Richiede Sintonizzazione
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Step 2: Details -->
+                <div class="wizard-step" data-step="2">
+                    <div class="form-section">
+                        <div class="form-group">
+                            <label for="itemDescription">Descrizione</label>
+                            <textarea id="itemDescription" class="input-field" rows="4" placeholder="Descrivi l'oggetto..."></textarea>
+                        </div>
+
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="hasActivePower">
+                            <span class="checkbox-box"></span>
+                            Ha un Potere Attivabile
+                        </label>
+
+                        <div class="powers-section" id="powersSection">
+                            <div class="form-group">
+                                <label for="powerDescription">Descrizione Potere</label>
+                                <textarea id="powerDescription" class="input-field" rows="2" placeholder="Come si attiva..."></textarea>
+                            </div>
+                            <div class="form-row form-row-3">
+                                <div class="form-group">
+                                    <label for="powerEffect">Effetto</label>
+                                    <input type="text" id="powerEffect" class="input-field" placeholder="es. Cono 30ft">
+                                </div>
+                                <div class="form-group">
+                                    <label for="powerDamage">Danno</label>
+                                    <input type="text" id="powerDamage" class="input-field" placeholder="es. 8d6 fuoco">
+                                </div>
+                                <div class="form-group">
+                                    <label for="powerRecharge">Ricarica</label>
+                                    <input type="text" id="powerRecharge" class="input-field" placeholder="es. all'alba">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: Image -->
+                <div class="wizard-step" data-step="3">
+                    <div class="form-section">
+                        <div class="image-upload" id="imageUploadZone">
+                            <input type="file" id="imageInput" accept="image/*" hidden>
+                            <div class="upload-placeholder" id="uploadPlaceholder">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                </svg>
+                                <span>Clicca o trascina un'immagine</span>
+                            </div>
+                            <div class="image-preview" id="imagePreview">
+                                <img id="previewImg" src="" alt="Preview">
+                                <button class="btn-remove" id="removeImage" type="button">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M6 18L18 6M6 6l12 12"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <div class="wizard-nav">
+                    <button class="btn btn-ghost" id="prevBtn" disabled>Indietro</button>
+                    <button class="btn btn-primary" id="nextBtn">Avanti</button>
+                    <button class="btn btn-success hidden" id="saveItemBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M5 13l4 4L19 7"/>
+                        </svg>
+                        Salva Oggetto
+                    </button>
+                </div>
+            </section>
+
+            <!-- Card Preview -->
+            <section class="preview-section">
+                <div class="preview-header">
+                    <span class="preview-label">Anteprima</span>
+                    <button class="btn-icon" id="flipCardBtn" title="Gira carta">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="card-scene">
+                    <div class="card-container" id="cardContainer">
+                        <!-- Front -->
+                        <div class="card-face card-front" id="cardFront">
+                            <div class="card-inner">
+                                <div class="card-image-area">
+                                    <div class="image-placeholder" id="cardImagePlaceholder">
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                                            <path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                        </svg>
+                                    </div>
+                                    <img id="cardImage" src="" alt="" class="card-image hidden">
+                                </div>
+                                <div class="card-name-bar">
+                                    <span id="cardName">Nome Oggetto</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Back -->
+                        <div class="card-face card-back" id="cardBack">
+                            <div class="card-inner">
+                                <div class="card-header">
+                                    <h3 id="cardTitle">Nome Oggetto</h3>
+                                    <div class="card-meta">
+                                        <span id="cardType">Tipo</span>
+                                        <span class="rarity-badge" id="cardRarityBadge">Comune</span>
+                                    </div>
+                                    <div class="attunement" id="attunementBadge">
+                                        <svg viewBox="0 0 24 24" fill="currentColor" width="10" height="10">
+                                            <path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/>
+                                        </svg>
+                                        Sintonizzazione
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <p id="cardDescription">Descrizione...</p>
+                                </div>
+                                <div class="card-powers hidden" id="cardPowersSection">
+                                    <div class="powers-title">Potere Attivabile</div>
+                                    <p id="cardPowerDescription"></p>
+                                    <div class="power-stats">
+                                        <div class="stat" id="cardEffectStat"><span class="stat-label">Effetto</span><span id="cardEffect"></span></div>
+                                        <div class="stat" id="cardDamageStat"><span class="stat-label">Danno</span><span id="cardDamage"></span></div>
+                                        <div class="stat" id="cardRechargeStat"><span class="stat-label">Ricarica</span><span id="cardRecharge"></span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Export Modal -->
+    <div class="modal hidden" id="exportModal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <h3>Esporta PDF</h3>
+            <p>Scegli il layout di stampa:</p>
+            <div class="layout-options">
+                <label class="layout-option">
+                    <input type="radio" name="pdfLayout" value="1" checked>
+                    <div class="layout-preview layout-1">
+                        <div class="mini-card"></div>
+                    </div>
+                    <span>1 carta/pagina</span>
+                </label>
+                <label class="layout-option">
+                    <input type="radio" name="pdfLayout" value="2">
+                    <div class="layout-preview layout-2">
+                        <div class="mini-card"></div>
+                        <div class="mini-card"></div>
+                    </div>
+                    <span>2 carte/pagina</span>
+                </label>
+                <label class="layout-option">
+                    <input type="radio" name="pdfLayout" value="4">
+                    <div class="layout-preview layout-4">
+                        <div class="mini-card"></div>
+                        <div class="mini-card"></div>
+                        <div class="mini-card"></div>
+                        <div class="mini-card"></div>
+                    </div>
+                    <span>4 carte/pagina</span>
+                </label>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-ghost" id="cancelExport">Annulla</button>
+                <button class="btn btn-primary" id="confirmExport">Esporta</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
